@@ -1,0 +1,91 @@
+
+<!-- saved from url=(0068)https://cs.nyu.edu/courses/fall17/CSCI-UA.0102-001/Notes/Prefix.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title> Data Structures: Prefix and Postfix expressions</title>
+</head><body><h2> Prefix and postfix expressions </h2>
+
+<p>
+Postfix is discussed in
+DJW sec 3.8, p. 214. Prefix is not discussed.
+
+
+</p><p>
+If every operator has a fixed number of arguments, then any expression
+can be written unambiguously without parentheses either in prefix 
+or in postfix order
+(Prefix is also known as "Polish notation" because it was invented by Jan 
+Lucasiewicz; postfix is known as "reverse Polish notation'.)
+
+</p><p>
+<b>Prefix notation:</b> Write the operator, then, recursively, each of the
+arguments in prefix notation.
+
+</p><p>
+Examples: 
+</p><p>
+The expression (2+x)*((1+y)/(x+y)) becomes <br>
+</p><pre>* + 2 x / + 1 y + x y
+</pre>
+
+If function f(x) has one argument, g(x,y) has two, and h(x,y,z) has three,
+then the expression g(h(f(x),2,3),f(g(x,2))) becomes
+<pre>g h f x 2 3 f g x 2
+</pre>
+Same as the original expression but with no parentheses or commas.
+
+<p><b>Postfix notation</b> Write the two arguments, recursively, in postfix
+then the operator.
+
+</p><p>
+The two examples become
+</p><pre>2 x + 1 y + x y + / *
+x f 2 3 h x 2 g f g
+</pre>
+
+<h4> Expression tree to prefix/postfix </h4>
+Print out in prefix/postfix order.
+
+<h4> Evaluating postfix on a stack </h4>
+<pre>evaluatePostfix(expression E) {
+S = emptystack;
+for (symbol Y:E)
+  if (Y is a number or variable)
+     S.push(value(Y))
+  else { // Y is an operator
+     k=Y.numberOfArguments();
+     for (i=k-1; i &gt;= 0; i--) 
+        X[i] = S.pop();
+     V = apply Y to X[0] ... X[k-1]
+     S.push(V)
+   }
+return S.pop();
+</pre>
+
+To evaluate prefix, do the same thing but scan E from right to left.
+
+<h4> Prefix to expression tree </h4>
+prefixToExpTree(S,K) takes as arguments
+an array of symbols S and an index K. 
+<p>
+This reads the first complete expression off string S starting at K
+and returns (a) the root of a tree corresponding to that expression; (b) the 
+starting index of the next expression in S. (Returning multiple values
+is a useful feature which is strangely rarely incorporated in programming
+languages.)
+
+</p><pre>&lt; Tree, int &gt; prefixToExpTree(String S, int K) {
+   N = new Node();
+   N.value = S[K];
+   K++;
+   if (S[K-1] is an operator)
+     for (i=0; i &lt; S[K-1].numArguments; i++) {
+         &lt; T, K&gt; = prefixToExpTree(S,K);
+         make T a child of N;
+       }
+   return &lt; N,K &gt;
+}
+</pre>
+
+
+
+
+</body></html>
